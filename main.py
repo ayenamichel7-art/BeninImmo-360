@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 import uvicorn
 from fastapi import FastAPI
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
 from app.api import auth, listings, locative, payments, ai
 
 app = FastAPI(title="BeninImmo 360", version="0.1.0")

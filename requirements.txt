@@ -8,3 +8,4 @@ email-validator
 pydantic[email]
 pytest
 httpx
+python-dotenv
