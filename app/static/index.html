@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeninImmo 360 | Excellence Immobilière au Bénin</title>
+    <!-- Tailwind compiled CSS -->
+    <link href="/output.css" rel="stylesheet">
+    <!-- Leaflet map library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+      #map { height: 450px; }
+      .hero-gradient {
+          background: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.7)), url('/assets/hero-banner.png');
+          background-size: cover;
+          background-position: center;
+      }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 left-0 glass-morphism transition-all-custom px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-xl">B</span>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-blue-900">BeninImmo <span class="text-blue-600">360</span></span>
+            </div>
+            <ul class="hidden md:flex space-x-8 text-sm font-semibold text-slate-700">
+                <li><a href="/" class="text-blue-600 border-b-2 border-blue-600 pb-1">Accueil</a></li>
+                <li><a href="/property.html" class="hover:text-blue-600 transition">Nos Biens</a></li>
+                <li><a href="/tenant.html" class="hover:text-blue-600 transition">Locataires</a></li>
+                <li><a href="/owner.html" class="hover:text-blue-600 transition">Propriétaires</a></li>
+            </ul>
+            <div class="flex items-center space-x-4">
+                <a href="/login.html" class="text-sm font-bold text-slate-700 hover:text-blue-600 transition">Connexion</a>
+                <a href="/login.html" class="bg-blue-700 text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-blue-800 transition shadow-lg shadow-blue-200">Publier une annonce</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-gradient min-h-[80vh] flex flex-col items-center justify-center text-center px-4 pt-20">
+        <div class="max-w-4xl animate-fade-in-up">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-lg leading-tight">
+                Trouvez le foyer de <br><span class="text-blue-400">vos rêves</span> au Bénin
+            </h1>
+            <p class="text-xl text-slate-200 mb-10 max-w-2xl mx-auto font-light">
+                La plateforme immobilière de référence pour acheter, louer ou vendre vos biens en toute sécurité et avec une expertise locale unique.
+            </p>
+            
+            <!-- Search Bar -->
+            <div class="bg-white p-2 rounded-2xl shadow-2xl flex flex-wrap md:flex-nowrap items-center max-w-3xl mx-auto">
+                <div class="flex-1 px-4 py-2 text-left border-r border-slate-100 mb-2 md:mb-0">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Localisation</p>
+                    <input type="text" placeholder="Où cherchez-vous ?" class="w-full text-slate-800 font-semibold focus:outline-none bg-transparent">
+                </div>
+                <div class="flex-1 px-4 py-2 text-left border-r border-slate-100 mb-2 md:mb-0">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Budget Min</p>
+                    <input type="number" id="minPrice" placeholder="Min (CFA)" class="w-full text-slate-800 font-semibold focus:outline-none bg-transparent">
+                </div>
+                <div class="flex-1 px-4 py-2 text-left border-r border-slate-100 mb-2 md:mb-0">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Budget Max</p>
+                    <input type="number" id="maxPrice" placeholder="Max (CFA)" class="w-full text-slate-800 font-semibold focus:outline-none bg-transparent">
+                </div>
+                <button id="applyFilters" class="w-full md:w-auto bg-blue-700 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-800 transition flex items-center justify-center space-x-2 shadow-lg shadow-blue-200">
+                    <span>Rechercher</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-20">
+        
+        <!-- Stats Section -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-24 -mt-32 relative z-10">
+            <div class="bg-white p-8 rounded-3xl shadow-sm text-center card-shadow">
+                <p class="text-4xl font-bold text-blue-700 mb-1">500+</p>
+                <p class="text-sm text-slate-500 font-semibold">Propriétés</p>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-sm text-center card-shadow">
+                <p class="text-4xl font-bold text-blue-700 mb-1">200+</p>
+                <p class="text-sm text-slate-500 font-semibold">Ventes cette année</p>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-sm text-center card-shadow">
+                <p class="text-4xl font-bold text-blue-700 mb-1">10k+</p>
+                <p class="text-sm text-slate-500 font-semibold">Utilisateurs</p>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-sm text-center card-shadow">
+                <p class="text-4xl font-bold text-blue-700 mb-1">4.9/5</p>
+                <p class="text-sm text-slate-500 font-semibold">Satisfaction client</p>
+            </div>
+        </div>
+
+        <!-- Featured Listings -->
+        <section class="mb-24">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <span class="text-blue-600 font-bold uppercase tracking-widest text-xs">Exclusivité</span>
+                    <h2 class="text-4xl font-extrabold text-slate-900 mt-2">Dernières Annonces</h2>
+                </div>
+                <a href="/property.html" class="text-blue-700 font-bold hover:underline flex items-center space-x-1">
+                    <span>Voir tout</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+            
+            <div id="cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Skeleton cards while loading -->
+                <div class="animate-pulse bg-white rounded-3xl h-[450px]"></div>
+                <div class="animate-pulse bg-white rounded-3xl h-[450px]"></div>
+                <div class="animate-pulse bg-white rounded-3xl h-[450px]"></div>
+            </div>
+        </section>
+
+        <!-- Interactive Map -->
+        <section class="mb-24">
+            <div class="bg-slate-900 rounded-[3rem] p-12 overflow-hidden flex flex-col md:flex-row items-center gap-12 text-white">
+                <div class="md:w-1/3">
+                    <h2 class="text-4xl font-bold mb-6 leading-tight text-white">Visualisez votre futur quartier</h2>
+                    <p class="text-slate-400 mb-8 font-light leading-relaxed">
+                        Explorez Cotonou et ses environs grâce à notre carte interactive. Localisez les écoles, commerces et transports à proximité de vos futurs biens.
+                    </p>
+                    <div class="flex flex-col space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-xs">✓</div>
+                            <span>Précision par satellite</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-xs">✓</div>
+                            <span>Centres d'intérêt locaux</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/3 w-full h-[450px] rounded-3xl border-8 border-slate-800/50 overflow-hidden shadow-2xl relative">
+                    <div id="map"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-8 h-8 bg-blue-700 rounded flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">B</span>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight text-slate-900">BeninImmo <span class="text-blue-600">360</span></span>
+                    </div>
+                    <p class="text-slate-500 leading-relaxed mb-6">
+                        Le premier portail immobilier au Bénin dédié au haut de gamme et à l'expertise immobilière 360.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 hover:text-blue-600 transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 hover:text-blue-600 transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest text-xs">Liens rapides</h4>
+                    <ul class="space-y-4 text-slate-500 font-medium">
+                        <li><a href="/" class="hover:text-blue-600 transition">Accueil</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Nos Biens</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Conseils Immobiliers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest text-xs">Support</h4>
+                    <ul class="space-y-4 text-slate-500 font-medium">
+                        <li><a href="#" class="hover:text-blue-600 transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Contact</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Conditions Générales</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest text-xs">Newsletter</h4>
+                    <p class="text-slate-500 text-sm mb-4">Recevez les meilleures annonces en exclusivité.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email" class="bg-slate-50 border border-slate-100 rounded-l-xl px-4 py-2 w-full focus:outline-none focus:ring-1 focus:ring-blue-500">
+                        <button class="bg-blue-700 text-white px-4 py-2 rounded-r-xl font-bold hover:bg-blue-800 transition">✓</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-50 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-xs">
+                <p>&copy; 2026 BeninImmo 360. Tous droits réservés.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-slate-600 transition">Confidentialité</a>
+                    <a href="#" class="hover:text-slate-600 transition">Mentions Légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fetch listings from FastAPI backend
+        async function loadListings(minPrice = null, maxPrice = null) {
+            try {
+                let url = '/listings/';
+                const params = new URLSearchParams();
+                if (minPrice) params.append('min_price', minPrice);
+                if (maxPrice) params.append('max_price', maxPrice);
+                if (params.toString()) url += '?' + params.toString();
+                
+                const resp = await fetch(url);
+                const data = await resp.json();
+                const container = document.getElementById('cards');
+                container.innerHTML = '';
+                
+                data.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'group bg-white rounded-[2rem] overflow-hidden card-shadow transition-all-custom hover:-translate-y-2 flex flex-col h-full';
+                    card.innerHTML = `
+                        <div class="relative overflow-hidden h-64">
+                            <img src="${p.photos.length > 0 ? p.photos[0].url : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800'}" 
+                                 class="w-full h-full object-cover transition-all-custom group-hover:scale-110" alt="photo">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-blue-700 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Disponible</span>
+                            </div>
+                            <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-4 py-1.5 rounded-xl font-bold text-blue-900 shadow-sm">
+                                ${p.price.toLocaleString()} CFA
+                            </div>
+                        </div>
+                        <div class="p-8 flex-1 flex flex-col">
+                            <div class="flex items-center space-x-1 text-slate-400 text-xs font-bold mb-2 uppercase tracking-widest">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <span>${p.address}</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-3 line-clamp-1 group-hover:text-blue-700 transition">${p.title}</h3>
+                            <p class="text-slate-500 text-sm mb-6 line-clamp-2 leading-relaxed flex-1">${p.description || 'Aucune description disponible.'}</p>
+                            
+                            <div class="flex items-center justify-between pt-6 border-t border-slate-50 mt-auto">
+                                <div class="flex space-x-4 text-slate-500 text-xs font-bold">
+                                    <span class="flex items-center space-x-1"><span class="text-slate-900">3</span> Lits</span>
+                                    <span class="flex items-center space-x-1"><span class="text-slate-900">2</span> Bains</span>
+                                </div>
+                                <button class="text-blue-700 font-bold text-sm hover:underline">Détails</button>
+                            </div>
+                        </div>`;
+                    container.appendChild(card);
+                });
+            } catch (e) {
+                console.error('Erreur lors du chargement des annonces', e);
+            }
+        }
+
+        // Initialise la carte Leaflet centrée sur Cotonou
+        function initMap() {
+            const map = L.map('map', {zoomControl: false}).setView([6.36928, 2.42744], 13);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO'
+            }).addTo(map);
+            L.control.zoom({position: 'bottomright'}).addTo(map);
+        }
+
+        document.getElementById('applyFilters').addEventListener('click', () => {
+            const min = document.getElementById('minPrice').value;
+            const max = document.getElementById('maxPrice').value;
+            loadListings(min, max);
+            // Smooth scroll to cards
+            document.getElementById('cards').scrollIntoView({behavior: 'smooth', block: 'start'});
+        });
+
+        // Initialize components
+        window.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            loadListings();
+            
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 50) {
+                    nav.classList.add('py-2', 'shadow-md');
+                    nav.classList.remove('py-4');
+                } else {
+                    nav.classList.remove('py-2', 'shadow-md');
+                    nav.classList.add('py-4');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>

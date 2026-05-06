@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | BeninImmo 360</title>
+    <link href="/output.css" rel="stylesheet">
+    <style>
+        .login-bg {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 58, 138, 0.8)), url('/assets/hero-banner.png');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex">
+
+    <!-- Left Panel - Branding -->
+    <div class="hidden lg:flex lg:w-1/2 login-bg flex-col justify-between p-16 text-white relative">
+        <div>
+            <a href="/" class="flex items-center space-x-2 mb-20">
+                <div class="w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+                    <span class="text-white font-bold text-2xl">B</span>
+                </div>
+                <span class="text-3xl font-bold tracking-tight">BeninImmo <span class="text-blue-300">360</span></span>
+            </a>
+            <h1 class="text-5xl font-extrabold leading-tight mb-6">
+                Gérez vos biens <br>en toute <span class="text-blue-300">sérénité</span>
+            </h1>
+            <p class="text-blue-200 text-lg max-w-md leading-relaxed">
+                Accédez à votre tableau de bord, publiez vos annonces et suivez vos transactions en temps réel.
+            </p>
+        </div>
+        <div class="flex items-center space-x-6">
+            <div class="flex -space-x-3">
+                <div class="w-10 h-10 rounded-full bg-blue-500 border-2 border-white/30 flex items-center justify-center text-xs font-bold">MA</div>
+                <div class="w-10 h-10 rounded-full bg-indigo-500 border-2 border-white/30 flex items-center justify-center text-xs font-bold">KD</div>
+                <div class="w-10 h-10 rounded-full bg-purple-500 border-2 border-white/30 flex items-center justify-center text-xs font-bold">AF</div>
+            </div>
+            <p class="text-blue-200 text-sm"><span class="text-white font-bold">10 000+</span> utilisateurs nous font confiance</p>
+        </div>
+    </div>
+
+    <!-- Right Panel - Login Form -->
+    <div class="flex-1 flex items-center justify-center p-8 lg:p-16">
+        <div class="w-full max-w-md">
+            <!-- Mobile Logo -->
+            <a href="/" class="lg:hidden flex items-center space-x-2 mb-12">
+                <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-xl">B</span>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-blue-900">BeninImmo <span class="text-blue-600">360</span></span>
+            </a>
+
+            <div class="mb-10">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Bon retour parmi nous</h2>
+                <p class="text-slate-500">Connectez-vous à votre compte pour continuer</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-6" onsubmit="return handleLogin(event)">
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Email</label>
+                    <input type="email" id="email" required placeholder="votre@email.com" 
+                           class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Mot de passe</label>
+                        <a href="#" class="text-xs text-blue-600 font-semibold hover:underline">Oublié ?</a>
+                    </div>
+                    <input type="password" id="password" required placeholder="••••••••" 
+                           class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+                </div>
+
+                <div id="errorMsg" class="hidden bg-red-50 text-red-600 text-sm font-semibold px-4 py-3 rounded-xl"></div>
+
+                <button type="submit" class="w-full bg-blue-700 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-800 transition shadow-lg shadow-blue-200">
+                    Se connecter
+                </button>
+            </form>
+
+            <div class="relative my-8">
+                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-100"></div></div>
+                <div class="relative flex justify-center"><span class="bg-white px-4 text-slate-400 text-xs font-bold uppercase tracking-widest">ou</span></div>
+            </div>
+
+            <!-- Register Link -->
+            <div class="space-y-4">
+                <button onclick="toggleRegister()" id="toggleBtn" class="w-full bg-slate-50 border border-slate-200 text-slate-700 py-4 rounded-xl font-bold hover:bg-slate-100 transition">
+                    Créer un compte
+                </button>
+            </div>
+
+            <!-- Register Form (hidden) -->
+            <form id="registerForm" class="hidden space-y-6 mt-8 pt-8 border-t border-slate-100" onsubmit="return handleRegister(event)">
+                <h3 class="text-xl font-bold text-slate-900">Inscription</h3>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Email</label>
+                    <input type="email" id="regEmail" required placeholder="votre@email.com" 
+                           class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Mot de passe</label>
+                    <input type="password" id="regPassword" required placeholder="••••••••" minlength="6"
+                           class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                </div>
+                <div class="flex items-center space-x-3 bg-blue-50 rounded-xl p-4">
+                    <input type="checkbox" id="regIsOwner" class="w-5 h-5 rounded text-blue-600">
+                    <label for="regIsOwner" class="text-sm font-semibold text-slate-700">Je suis propriétaire d'un ou plusieurs biens</label>
+                </div>
+                <div id="regError" class="hidden bg-red-50 text-red-600 text-sm font-semibold px-4 py-3 rounded-xl"></div>
+                <div id="regSuccess" class="hidden bg-green-50 text-green-600 text-sm font-semibold px-4 py-3 rounded-xl"></div>
+                <button type="submit" class="w-full bg-green-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-green-700 transition shadow-lg shadow-green-200">
+                    Créer mon compte
+                </button>
+            </form>
+
+            <p class="text-center text-xs text-slate-400 mt-10">
+                En vous connectant, vous acceptez nos <a href="#" class="text-blue-600 hover:underline">CGU</a> et notre <a href="#" class="text-blue-600 hover:underline">Politique de Confidentialité</a>.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleRegister() {
+            const form = document.getElementById('registerForm');
+            const btn = document.getElementById('toggleBtn');
+            form.classList.toggle('hidden');
+            btn.textContent = form.classList.contains('hidden') ? 'Créer un compte' : 'Masquer l\'inscription';
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const errorMsg = document.getElementById('errorMsg');
+            errorMsg.classList.add('hidden');
+
+            try {
+                const resp = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: document.getElementById('email').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+                const data = await resp.json();
+                if (resp.ok) {
+                    localStorage.setItem('token', data.access_token);
+                    window.location.href = '/owner.html';
+                } else {
+                    errorMsg.textContent = data.detail || 'Email ou mot de passe incorrect.';
+                    errorMsg.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorMsg.textContent = 'Erreur de connexion au serveur.';
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const regError = document.getElementById('regError');
+            const regSuccess = document.getElementById('regSuccess');
+            regError.classList.add('hidden');
+            regSuccess.classList.add('hidden');
+
+            try {
+                const resp = await fetch('/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: document.getElementById('regEmail').value,
+                        password: document.getElementById('regPassword').value,
+                        is_owner: document.getElementById('regIsOwner').checked
+                    })
+                });
+                const data = await resp.json();
+                if (resp.ok) {
+                    regSuccess.textContent = 'Compte créé avec succès ! Vous pouvez maintenant vous connecter.';
+                    regSuccess.classList.remove('hidden');
+                    document.getElementById('registerForm').reset();
+                } else {
+                    regError.textContent = data.detail || 'Erreur lors de l\'inscription.';
+                    regError.classList.remove('hidden');
+                }
+            } catch (err) {
+                regError.textContent = 'Erreur de connexion au serveur.';
+                regError.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

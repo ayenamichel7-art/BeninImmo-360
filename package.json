@@ -1,0 +1,14 @@
+{
+  "name": "beninimmo-360",
+  "version": "0.1.0",
+  "description": "Plateforme immobilière BeninImmo 360",
+  "main": "../main.py",
+  "scripts": {
+    "build:css": "tailwindcss -i ./app/static/input.css -o ./app/static/output.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.31",
+    "autoprefixer": "^10.4.17"
+  }
+}

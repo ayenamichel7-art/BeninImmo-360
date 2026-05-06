@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Locataire | BeninImmo 360</title>
+    <link href="/output.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 left-0 glass-morphism transition-all-custom px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-xl">B</span>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-blue-900">BeninImmo <span class="text-blue-600">360</span></span>
+            </a>
+            <ul class="hidden md:flex space-x-8 text-sm font-semibold text-slate-700">
+                <li><a href="/" class="hover:text-blue-600 transition">Accueil</a></li>
+                <li><a href="/property.html" class="hover:text-blue-600 transition">Nos Biens</a></li>
+                <li><a href="/tenant.html" class="text-blue-600 border-b-2 border-blue-600 pb-1">Locataires</a></li>
+                <li><a href="/owner.html" class="hover:text-blue-600 transition">Propriétaires</a></li>
+            </ul>
+            <div class="flex items-center space-x-4">
+                <a href="/login.html" class="text-sm font-bold text-slate-700 hover:text-blue-600 transition">Connexion</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 pt-28 pb-20">
+
+        <!-- Header -->
+        <div class="mb-12">
+            <span class="text-blue-600 font-bold uppercase tracking-widest text-xs">Mon espace</span>
+            <h1 class="text-4xl font-extrabold text-slate-900 mt-2 mb-2">Espace Locataire</h1>
+            <p class="text-slate-500">Retrouvez vos locations en cours, vos paiements et vos documents.</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="bg-white rounded-3xl p-8 card-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    </div>
+                </div>
+                <p class="text-3xl font-extrabold text-slate-900 mb-1">1</p>
+                <p class="text-sm text-slate-400 font-semibold">Location active</p>
+            </div>
+            <div class="bg-white rounded-3xl p-8 card-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                </div>
+                <p class="text-3xl font-extrabold text-slate-900 mb-1">À jour</p>
+                <p class="text-sm text-slate-400 font-semibold">Statut des paiements</p>
+            </div>
+            <div class="bg-white rounded-3xl p-8 card-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                </div>
+                <p class="text-3xl font-extrabold text-slate-900 mb-1">01/01/2026</p>
+                <p class="text-sm text-slate-400 font-semibold">Prochain paiement</p>
+            </div>
+        </div>
+
+        <!-- Current Rental -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-8">Ma location actuelle</h2>
+            <div class="bg-white rounded-[2rem] card-shadow overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3">
+                    <div class="lg:col-span-1 h-64 lg:h-auto">
+                        <img src="/assets/interior.png" class="w-full h-full object-cover" alt="location">
+                    </div>
+                    <div class="lg:col-span-2 p-10">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="bg-green-100 text-green-700 text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Actif</span>
+                            <span class="text-slate-400 text-sm font-semibold">Depuis le 01 Jan 2026</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Appartement de luxe à Fidjrossè</h3>
+                        <p class="text-slate-400 font-semibold mb-6 flex items-center space-x-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span>Fidjrossè Calvaire, Cotonou</span>
+                        </p>
+                        <div class="grid grid-cols-3 gap-4 mb-8">
+                            <div class="bg-slate-50 rounded-xl p-4 text-center">
+                                <p class="text-xl font-bold text-slate-900">3</p>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Chambres</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-4 text-center">
+                                <p class="text-xl font-bold text-slate-900">2</p>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">SDB</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-4 text-center">
+                                <p class="text-xl font-bold text-slate-900">120 m²</p>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Surface</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-slate-100 pt-6">
+                            <div>
+                                <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">Loyer mensuel</p>
+                                <p class="text-2xl font-extrabold text-blue-700">300 000 CFA</p>
+                            </div>
+                            <button class="bg-blue-700 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-800 transition shadow-lg shadow-blue-200">Payer maintenant</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment History -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-8">Historique des paiements</h2>
+            <div class="bg-white rounded-3xl card-shadow overflow-hidden">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-slate-50 text-left">
+                            <th class="px-8 py-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Date</th>
+                            <th class="px-8 py-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Montant</th>
+                            <th class="px-8 py-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Méthode</th>
+                            <th class="px-8 py-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-50">
+                        <tr class="hover:bg-slate-50/50 transition">
+                            <td class="px-8 py-5 font-semibold text-slate-800">1 Mai 2026</td>
+                            <td class="px-8 py-5 font-bold text-slate-900">300 000 CFA</td>
+                            <td class="px-8 py-5 text-slate-500">MTN Mobile Money</td>
+                            <td class="px-8 py-5"><span class="bg-green-100 text-green-700 text-[10px] font-bold px-3 py-1 rounded-full">Payé</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/50 transition">
+                            <td class="px-8 py-5 font-semibold text-slate-800">1 Avr 2026</td>
+                            <td class="px-8 py-5 font-bold text-slate-900">300 000 CFA</td>
+                            <td class="px-8 py-5 text-slate-500">MTN Mobile Money</td>
+                            <td class="px-8 py-5"><span class="bg-green-100 text-green-700 text-[10px] font-bold px-3 py-1 rounded-full">Payé</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/50 transition">
+                            <td class="px-8 py-5 font-semibold text-slate-800">1 Mar 2026</td>
+                            <td class="px-8 py-5 font-bold text-slate-900">300 000 CFA</td>
+                            <td class="px-8 py-5 text-slate-500">Moov Money</td>
+                            <td class="px-8 py-5"><span class="bg-green-100 text-green-700 text-[10px] font-bold px-3 py-1 rounded-full">Payé</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/50 transition">
+                            <td class="px-8 py-5 font-semibold text-slate-800">1 Fév 2026</td>
+                            <td class="px-8 py-5 font-bold text-slate-900">300 000 CFA</td>
+                            <td class="px-8 py-5 text-slate-500">MTN Mobile Money</td>
+                            <td class="px-8 py-5"><span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-3 py-1 rounded-full">En retard</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Simulate Payment -->
+        <section>
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-8">Simuler un paiement</h2>
+            <div class="bg-white rounded-[2rem] card-shadow p-10">
+                <form id="payForm" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end" onsubmit="return handlePayment(event)">
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">ID du bien</label>
+                        <input type="number" id="payPropertyId" required value="1"
+                               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Montant (CFA)</label>
+                        <input type="number" id="payAmount" required value="300000"
+                               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                    <button type="submit" class="bg-green-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-green-700 transition shadow-lg shadow-green-200">
+                        Simuler le paiement
+                    </button>
+                </form>
+                <div id="payResult" class="hidden mt-6 text-sm font-semibold px-4 py-3 rounded-xl"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-xs">
+            <p>&copy; 2026 BeninImmo 360. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        async function handlePayment(e) {
+            e.preventDefault();
+            const result = document.getElementById('payResult');
+            result.classList.add('hidden');
+            try {
+                const resp = await fetch(`/payments/simulate?property_id=${document.getElementById('payPropertyId').value}&amount=${document.getElementById('payAmount').value}`, {
+                    method: 'POST'
+                });
+                const data = await resp.json();
+                if (resp.ok) {
+                    result.textContent = '✓ Paiement simulé avec succès ! Montant : ' + parseFloat(data.amount).toLocaleString() + ' CFA';
+                    result.className = 'bg-green-50 text-green-600 text-sm font-semibold px-4 py-3 rounded-xl';
+                } else {
+                    result.textContent = 'Erreur : ' + (data.detail || 'Échec de la simulation.');
+                    result.className = 'bg-red-50 text-red-600 text-sm font-semibold px-4 py-3 rounded-xl';
+                }
+                result.classList.remove('hidden');
+            } catch (err) {
+                result.textContent = 'Erreur de connexion au serveur.';
+                result.className = 'bg-red-50 text-red-600 text-sm font-semibold px-4 py-3 rounded-xl';
+                result.classList.remove('hidden');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            window.addEventListener('scroll', () => {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 50) { nav.classList.add('py-2', 'shadow-md'); nav.classList.remove('py-4'); }
+                else { nav.classList.remove('py-2', 'shadow-md'); nav.classList.add('py-4'); }
+            });
+        });
+    </script>
+</body>
+</html>

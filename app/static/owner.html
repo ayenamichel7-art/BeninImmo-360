@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Propriétaire | BeninImmo 360</title>
+    <link href="/output.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 left-0 glass-morphism transition-all-custom px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-xl">B</span>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-blue-900">BeninImmo <span class="text-blue-600">360</span></span>
+            </a>
+            <ul class="hidden md:flex space-x-8 text-sm font-semibold text-slate-700">
+                <li><a href="/" class="hover:text-blue-600 transition">Accueil</a></li>
+                <li><a href="/property.html" class="hover:text-blue-600 transition">Nos Biens</a></li>
+                <li><a href="/tenant.html" class="hover:text-blue-600 transition">Locataires</a></li>
+                <li><a href="/owner.html" class="text-blue-600 border-b-2 border-blue-600 pb-1">Propriétaires</a></li>
+            </ul>
+            <div class="flex items-center space-x-4">
+                <button onclick="logout()" class="text-sm font-bold text-red-500 hover:text-red-600 transition">Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 pt-28 pb-20">
+
+        <!-- Dashboard Header -->
+        <div class="mb-12">
+            <span class="text-blue-600 font-bold uppercase tracking-widest text-xs">Tableau de bord</span>
+            <h1 class="text-4xl font-extrabold text-slate-900 mt-2 mb-2">Espace Propriétaire</h1>
+            <p class="text-slate-500">Gérez vos biens, suivez vos revenus et publiez de nouvelles annonces.</p>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+            <div class="bg-white rounded-3xl p-8 card-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    </div>
+                    <span class="text-green-500 text-xs font-bold bg-green-50 px-2 py-1 rounded-full">+12%</span>
+                </div>
+                <p id="statProperties" class="text-3xl font-extrabold text-slate-900 mb-1">0</p>
+                <p class="text-sm text-slate-400 font-semibold">Biens actifs</p>
+            </div>
+            <div class="bg-white rounded-3xl p-8 card-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <span class="text-green-500 text-xs font-bold bg-green-50 px-2 py-1 rounded-full">+8%</span>
+                </div>
+                <p class="text-3xl font-extrabold text-slate-900 mb-1">0 CFA</p>
+                <p class="text-sm text-slate-400 font-semibold">Revenus ce mois</p>
+            </div>
+            <div class="bg-white rounded-3xl p-8 card-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-purple-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                </div>
+                <p class="text-3xl font-extrabold text-slate-900 mb-1">0</p>
+                <p class="text-sm text-slate-400 font-semibold">Locataires actifs</p>
+            </div>
+            <div class="bg-white rounded-3xl p-8 card-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    </div>
+                </div>
+                <p class="text-3xl font-extrabold text-slate-900 mb-1">0</p>
+                <p class="text-sm text-slate-400 font-semibold">Vues ce mois</p>
+            </div>
+        </div>
+
+        <!-- Add Property Section -->
+        <section class="bg-white rounded-[2rem] card-shadow overflow-hidden mb-16">
+            <div class="p-10 border-b border-slate-50">
+                <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Publier un nouveau bien</h2>
+                <p class="text-slate-400">Remplissez les informations ci-dessous pour ajouter une annonce.</p>
+            </div>
+            <form id="addPropertyForm" class="p-10 space-y-8" onsubmit="return handleAddProperty(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Titre de l'annonce</label>
+                        <input type="text" id="propTitle" required placeholder="Ex: Villa de luxe à Fidjrossè"
+                               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Adresse</label>
+                        <input type="text" id="propAddress" required placeholder="Ex: Haie Vive, Cotonou"
+                               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Prix (CFA / mois)</label>
+                        <input type="number" id="propPrice" required placeholder="Ex: 500000"
+                               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">URL photo principale</label>
+                        <input type="text" id="propPhoto" placeholder="https://..."
+                               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Description</label>
+                    <textarea id="propDesc" rows="4" placeholder="Décrivez votre bien en détail..."
+                              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition resize-none"></textarea>
+                </div>
+                <div id="addMsg" class="hidden text-sm font-semibold px-4 py-3 rounded-xl"></div>
+                <button type="submit" class="bg-blue-700 text-white px-10 py-4 rounded-xl font-bold hover:bg-blue-800 transition shadow-lg shadow-blue-200">
+                    Publier l'annonce
+                </button>
+            </form>
+        </section>
+
+        <!-- My Properties -->
+        <section>
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-8">Mes biens publiés</h2>
+            <div id="myProperties" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="animate-pulse bg-white rounded-3xl h-72"></div>
+                <div class="animate-pulse bg-white rounded-3xl h-72"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-xs">
+            <p>&copy; 2026 BeninImmo 360. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        const token = localStorage.getItem('token');
+
+        async function loadMyProperties() {
+            try {
+                const resp = await fetch('/listings/');
+                const data = await resp.json();
+                document.getElementById('statProperties').textContent = data.length;
+                const container = document.getElementById('myProperties');
+                container.innerHTML = '';
+                data.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-3xl overflow-hidden card-shadow';
+                    card.innerHTML = `
+                        <div class="h-48 overflow-hidden">
+                            <img src="${p.photos.length > 0 ? p.photos[0].url : '/assets/villa-pool.png'}" class="w-full h-full object-cover" alt="photo">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-extrabold text-slate-900 mb-1">${p.title}</h3>
+                            <p class="text-slate-400 text-xs font-semibold mb-3">${p.address}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-700 font-extrabold">${p.price.toLocaleString()} CFA</span>
+                                <span class="text-green-600 text-xs font-bold bg-green-50 px-3 py-1 rounded-full">Actif</span>
+                            </div>
+                        </div>`;
+                    container.appendChild(card);
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function handleAddProperty(e) {
+            e.preventDefault();
+            const msg = document.getElementById('addMsg');
+            msg.classList.add('hidden');
+            const photos = [];
+            const photoUrl = document.getElementById('propPhoto').value;
+            if (photoUrl) photos.push({ url: photoUrl });
+
+            try {
+                const resp = await fetch('/listings/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        title: document.getElementById('propTitle').value,
+                        address: document.getElementById('propAddress').value,
+                        price: parseFloat(document.getElementById('propPrice').value),
+                        description: document.getElementById('propDesc').value,
+                        photos: photos
+                    })
+                });
+                if (resp.ok) {
+                    msg.textContent = '✓ Annonce publiée avec succès !';
+                    msg.className = 'bg-green-50 text-green-600 text-sm font-semibold px-4 py-3 rounded-xl';
+                    msg.classList.remove('hidden');
+                    document.getElementById('addPropertyForm').reset();
+                    loadMyProperties();
+                } else {
+                    const data = await resp.json();
+                    msg.textContent = data.detail || 'Erreur lors de la publication.';
+                    msg.className = 'bg-red-50 text-red-600 text-sm font-semibold px-4 py-3 rounded-xl';
+                    msg.classList.remove('hidden');
+                }
+            } catch (err) {
+                msg.textContent = 'Erreur de connexion au serveur.';
+                msg.className = 'bg-red-50 text-red-600 text-sm font-semibold px-4 py-3 rounded-xl';
+                msg.classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            window.location.href = '/login.html';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadMyProperties();
+            window.addEventListener('scroll', () => {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 50) { nav.classList.add('py-2', 'shadow-md'); nav.classList.remove('py-4'); }
+                else { nav.classList.remove('py-2', 'shadow-md'); nav.classList.add('py-4'); }
+            });
+        });
+    </script>
+</body>
+</html>
