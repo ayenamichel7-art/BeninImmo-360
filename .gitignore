@@ -27,3 +27,4 @@ Thumbs.db
 # Project specific
 uploads/
 app/static/output.css
+.env
