@@ -69,7 +69,7 @@ Le site sera disponible sur [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 ## 📝 Licence
 
-Ce projet est sous licence MIT.
+Ce projet est sous licence propriétaire. Tous droits réservés à Ayena Michel.
 
 ---
 Développé avec ❤️ pour le secteur immobilier au Bénin.
